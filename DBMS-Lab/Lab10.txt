@@ -1,0 +1,51 @@
+-- 24-10-2025
+
+-- CREATE TABLE Employee (
+--     EmpID INT PRIMARY KEY,
+--     FirstName VARCHAR(50)
+-- );
+-- CREATE TABLE OldEmployee (
+--     EmpID INT PRIMARY KEY,
+--     FirstName VARCHAR(50)
+-- );
+
+-- INSERT INTO Employee (EmpId, FirstName)
+-- VALUES (1, 'John');
+-- INSERT INTO Employee (EmpId, FirstName)
+-- VALUES (2, 'Tim');
+-- INSERT INTO Employee (EmpId, FirstName)
+-- VALUES (3, 'Sam');
+
+CREATE OR REPLACE TRIGGER insert_trigger
+-- 	AFTER DELETE 
+-- 	ON Employee
+-- 	FOR EACH ROW
+-- BEGIN
+-- 		INSERT INTO OldEmployee(EmpID, FirstName)
+-- 		VALUES( :old.EmpId, :old.FirstName);
+-- END;
+-- /
+
+-- DELETE FROM Employee where EmpId = 1;
+-- select * from Employee;
+-- select * from OldEmployee;
+
+-- 👆 Syllabus Q12
+
+-- CREATE OR REPLACE TRIGGER restrict_delete
+--     BEFORE DELETE 
+--     ON Employee
+--     FOR EACH ROW
+-- BEGIN
+--     IF (SQL%ROWCOUNT > 2) THEN
+--         DBMS_OUTPUT.PUT_LINE('Do not delete more than 2 rows at a time.');
+--         ROLLBACK;
+--     END IF;
+-- END;
+-- /
+
+-- 👆 Syllabus Q13
+
+-- ALTER TABLE OLDEMPLOYEE
+-- ADD SALARY NUMBER(10) DEFAULT 0;
+
